@@ -31,6 +31,8 @@ export class PhysicsSystem {
   }
 
   updatePosition(entity, deltaTime) {
+    entity.previousPosition.x = entity.position.x
+    entity.previousPosition.y = entity.position.y
     entity.position.x += entity.velocity.vx * deltaTime
     entity.position.y += entity.velocity.vy * deltaTime
   }

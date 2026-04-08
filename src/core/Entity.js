@@ -1,6 +1,7 @@
 export class Entity {
   constructor(x, y, width, height, type) {
     this.position = { x, y }
+    this.previousPosition = { x, y }
     this.velocity = { vx: 0, vy: 0 }
     this.bounds = { width, height }
     this.type = type
