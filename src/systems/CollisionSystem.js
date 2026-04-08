@@ -34,10 +34,12 @@ export class CollisionSystem {
 
   static checkEntityVsPlatforms(entity, platforms) {
     for (const platform of platforms) {
-      if (this.checkAABB(entity, platform)) {
-        if (entity.velocity.vy > 0 && entity.bottom - entity.velocity.vy * 0.016 <= platform.top + 5) {
-          return { platform, collision: 'top' }
-        }
+      const wasAbove = entity.previousPosition.y + entity.bounds.height <= platform.y
+      const isIntersecting = entity.bottom >= platform.y && entity.bottom <= platform.y + platform.height
+      const isHorizontallyAligned = entity.right > platform.x && entity.left < platform.x + platform.width
+      
+      if (entity.velocity.vy > 0 && wasAbove && isIntersecting && isHorizontallyAligned) {
+        return { platform, collision: 'top' }
       }
     }
     return null
